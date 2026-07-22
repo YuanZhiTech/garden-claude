@@ -1,0 +1,18 @@
+{
+  "name": "@fenton/ccwebui",
+  "version": "1.0.6",
+  "description": "极简 Claude Code Web UI——薄包装层，让非技术用户也能轻松使用 Claude Code",
+  "type": "module",
+  "bin": {
+    "ccwebui": "bin/ccwebui.js"
+  },
+  "scripts": {
+    "start": "node bin/ccwebui.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.2.0",
+    "playwright": "^1.61.1",
+    "ws": "^8.0.0"
+  },
+  "license": "MIT"
+}

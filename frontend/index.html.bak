@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Code WebUI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Left sidebar -->
+    <aside id="sidebar">
+      <div id="sidebar-header">
+        <div class="sidebar-actions">
+          <button id="btn-new-session">新建会话</button>
+          <button id="btn-refresh" class="btn-icon-only" title="刷新会话列表">↻</button>
+        </div>
+      </div>
+      <nav id="session-list">
+        <div class="spinner" id="session-list-spinner"></div>
+        <div id="session-list-empty" class="muted" style="display:none">暂无会话</div>
+      </nav>
+      <div id="connection-status" class="status-connected">已连接<span id="sidebar-session-id"></span></div>
+    </aside>
+
+    <!-- Resize handle -->
+    <div id="resize-handle"></div>
+
+    <!-- Main area -->
+    <main id="main">
+      <!-- Empty state -->
+      <div id="empty-state">
+        <h2>Claude Code WebUI</h2>
+        <p>选择一个工作目录，开始与 Claude Code 对话。</p>
+      </div>
+
+      <!-- Messages -->
+      <div id="messages" style="display:none"></div>
+
+      <!-- Input area -->
+      <div id="input-area" style="display:none">
+        <!-- Permission dialog -->
+        <div id="permission-dialog" style="display:none">
+          <div class="perm-card">
+            <div class="perm-header">
+              <span class="perm-icon" id="perm-icon"></span>
+              <span id="perm-title"></span>
+            </div>
+            <div id="perm-body"></div>
+            <div class="perm-options" id="perm-options">
+              <div class="perm-option" data-action="allow">
+                <span class="perm-option-marker">❯</span> 允许
+              </div>
+              <div class="perm-option" data-action="persist">
+                <span class="perm-option-marker"> </span> 允许，不再询问 <code id="perm-tool-label"></code>
+              </div>
+              <div class="perm-option" data-action="deny">
+                <span class="perm-option-marker"> </span> 拒绝
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Directory bar -->
+        <div id="cwd-bar">
+          <button id="btn-pick-dir" class="cwd-bubble" title="选择文件夹">
+            <span class="cwd-bubble-icon">📂</span>
+            <span id="cwd-name"></span>
+          </button>
+          <button id="btn-cmds" class="cwd-bubble" title="内置命令">
+            <span class="cwd-bubble-icon">⌘</span>
+            <span>命令</span>
+          </button>
+          <button id="btn-skills" class="cwd-bubble" title="Skills">
+            <span class="cwd-bubble-icon">⚡</span>
+            <span>Skills</span>
+          </button>
+          <button id="btn-mcp" class="cwd-bubble" title="MCP">
+            <span class="cwd-bubble-icon">🔌</span>
+            <span>MCP</span>
+          </button>
+          <button id="btn-model" class="cwd-bubble" title="模型">
+            <span class="cwd-bubble-icon">🤖</span>
+            <span id="model-label">模型</span>
+          </button>
+          <span id="cwd-full"><span class="path-bubble"></span></span>
+        </div>
+
+        <!-- Commands dropdown -->
+        <div id="cmds-dropdown" style="display:none">
+          <div id="cmds-empty">暂无可用命令</div>
+          <div id="cmds-list"></div>
+        </div>
+
+        <!-- Skills dropdown -->
+        <div id="skills-dropdown" style="display:none">
+          <div id="skills-empty">发送一条消息后可查看可用 Skill</div>
+          <div id="skills-list"></div>
+        </div>
+
+        <!-- MCP dropdown -->
+        <div id="mcp-dropdown" style="display:none">
+          <div id="mcp-empty">发送一条消息后可查看 MCP 服务器</div>
+          <div id="mcp-list"></div>
+        </div>
+
+        <!-- Model dropdown -->
+        <div id="model-dropdown" style="display:none">
+          <div id="model-empty">暂无可用模型</div>
+          <div id="model-list"></div>
+        </div>
+
+        <!-- Input row -->
+        <div id="input-wrapper">
+          <div id="skill-chips"></div>
+          <textarea id="user-input" rows="1" placeholder="输入消息... (Enter 发送, Shift+Enter 换行)" autocomplete="off"></textarea>
+          <button id="btn-send" title="发送">➤</button>
+          <button id="btn-interrupt" title="中断" style="display:none">■</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
